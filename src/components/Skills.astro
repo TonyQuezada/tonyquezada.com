@@ -27,36 +27,17 @@ const skillGroups = [
 ]
 ---
 
-<section id="skills" class="py-32 px-6 border-t border-neutral-800">
+<section id="skills" class="bg-band px-6 py-20 md:py-28">
   <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight">What I work with</h2>
 
-    {/* Header */}
-    <div class="mb-16">
-      <span class="section-rule" />
-      <span class="font-mono-custom text-xs tracking-widest text-amber-400 uppercase">Skills</span>
-      <h2 class="font-display text-5xl font-black text-neutral-100 mt-4">
-        What I work with
-      </h2>
-    </div>
-
-    {/* Skills grid */}
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+    <dl class="mt-12 bg-white px-7 md:px-9 py-3 divide-y divide-line">
       {skillGroups.map((group) => (
-        <div>
-          <span class="font-mono-custom text-xs text-neutral-600 uppercase tracking-widest block mb-4">
-            {group.category}
-          </span>
-          <ul class="space-y-2">
-            {group.skills.map((skill) => (
-              <li class="text-neutral-300 font-light text-sm flex items-center gap-2">
-                <span class="w-1 h-1 rounded-full bg-amber-400 shrink-0" />
-                {skill}
-              </li>
-            ))}
-          </ul>
+        <div class="py-5 grid md:grid-cols-[1fr_2fr] gap-x-16 gap-y-1">
+          <dt class="font-medium">{group.category}</dt>
+          <dd class="text-muted leading-relaxed">{group.skills.join(', ')}</dd>
         </div>
       ))}
-    </div>
-
+    </dl>
   </div>
 </section>

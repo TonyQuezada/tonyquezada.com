@@ -1,49 +1,40 @@
-<section id="about" class="py-32 px-6">
-  <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+---
+const details = [
+  { label: 'Degree', value: 'Systems Engineering' },
+  { label: 'School', value: 'ESCOM, IPN' },
+  { label: 'Location', value: 'Mexico City, MX' },
+  { label: 'Languages', value: 'English (B2), Spanish (native)' },
+]
+---
 
-    {/* Left — label and heading */}
+<section id="about" class="px-6 py-20 md:py-28">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-[1fr_2fr] gap-x-16 gap-y-10">
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+      Building things that matter.
+    </h2>
+
     <div>
-      <span class="section-rule" />
-      <span class="font-mono-custom text-xs tracking-widest text-amber-400 uppercase">About</span>
-      <h2 class="font-display text-5xl font-black text-neutral-100 mt-4 leading-tight">
-        Building things<br />
-        <span class="text-neutral-500">that matter.</span>
-      </h2>
-    </div>
-
-    {/* Right — text */}
-    <div class="space-y-5 text-neutral-400 font-light leading-relaxed">
-      <p>
-        I'm a Systems Engineering student at <span class="text-neutral-200 font-medium">ESCOM, IPN</span> in
-        Mexico City, passionate about frontend development and process automation.
-        I enjoy turning complex problems into clean, usable interfaces.
-      </p>
-      <p>
-        My work ranges from embedded systems with ESP32 and MQTT to web apps
-        built with React and TypeScript. I like the full picture. From the
-        hardware that collects data to the interface that presents it.
-      </p>
-
-      {/* Details */}
-      <div class="pt-4 grid grid-cols-2 gap-4 border-t border-neutral-800">
-        <div>
-          <span class="font-mono-custom text-xs text-neutral-600 uppercase tracking-widest block mb-1">Degree</span>
-          <span class="text-neutral-300 text-sm">Systems Engineering</span>
-        </div>
-        <div>
-          <span class="font-mono-custom text-xs text-neutral-600 uppercase tracking-widest block mb-1">School</span>
-          <span class="text-neutral-300 text-sm">ESCOM, IPN</span>
-        </div>
-        <div>
-          <span class="font-mono-custom text-xs text-neutral-600 uppercase tracking-widest block mb-1">Location</span>
-          <span class="text-neutral-300 text-sm">Mexico City, MX</span>
-        </div>
-        <div>
-          <span class="font-mono-custom text-xs text-neutral-600 uppercase tracking-widest block mb-1">Languages</span>
-          <span class="text-neutral-300 text-sm">English (B2), Spanish (native)</span>
-        </div>
+      <div class="space-y-5 text-lg leading-relaxed max-w-2xl">
+        <p>
+          I'm a Systems Engineering student at ESCOM, IPN in
+          Mexico City, passionate about frontend development and process automation.
+          I enjoy turning complex problems into clean, usable interfaces.
+        </p>
+        <p>
+          My work ranges from embedded systems with ESP32 and MQTT to web apps
+          built with React and TypeScript. I like the full picture. From the
+          hardware that collects data to the interface that presents it.
+        </p>
       </div>
-    </div>
 
+      <dl class="mt-10 grid sm:grid-cols-2 gap-x-10 gap-y-6">
+        {details.map((item) => (
+          <div>
+            <dt class="text-sm text-muted">{item.label}</dt>
+            <dd class="mt-1 font-medium">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </div>
 </section>

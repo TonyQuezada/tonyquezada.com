@@ -9,7 +9,7 @@ interface Job {
 
 const jobs: Job[] = [
   {
-    period: 'May 2026 — Present',
+    period: 'May 2026 to present',
     company: 'Drones México',
     role: 'Developer',
     description:
@@ -23,49 +23,26 @@ const jobs: Job[] = [
 ]
 ---
 
-<section id="experience" class="py-32 px-6 border-t border-neutral-800">
-  <div class="max-w-6xl mx-auto">
+<section id="experience" class="px-6 pb-24 md:pb-32">
+  <div class="max-w-6xl mx-auto border-t border-line pt-14 md:pt-20 grid md:grid-cols-[1fr_2fr] gap-x-16 gap-y-10">
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Where I work</h2>
 
-    {/* Header */}
-    <div class="mb-16">
-      <span class="section-rule" />
-      <span class="font-mono-custom text-xs tracking-widest text-amber-400 uppercase">Experience</span>
-      <h2 class="font-display text-5xl font-black text-neutral-100 mt-4">
-        Where I work
-      </h2>
-    </div>
-
-    {/* Job list */}
-    <div class="divide-y divide-neutral-800">
+    <div class="space-y-16">
       {jobs.map((job) => (
-        <div class="py-10 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-6 items-start">
-          {/* Period */}
-          <span class="font-mono-custom text-sm text-neutral-600 pt-1">
-            {job.period}
-          </span>
-
-          {/* Content */}
-          <div>
-            <h3 class="font-display text-2xl font-bold text-neutral-100 mb-1">
-              {job.company}
-            </h3>
-            <span class="font-mono-custom text-xs text-neutral-500 uppercase tracking-widest block mb-4">
-              {job.role}
-            </span>
-            <p class="text-neutral-400 font-light leading-relaxed text-sm max-w-2xl mb-6">
-              {job.description}
-            </p>
-            <ul class="space-y-2 max-w-2xl">
-              {job.highlights.map((item) => (
-                <li class="text-neutral-400 font-light leading-relaxed text-sm">
-                  <span class="text-neutral-200 font-medium">{item.area}:</span> {item.detail}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <article>
+          <h3 class="text-2xl font-bold">{job.company}</h3>
+          <p class="mt-1 text-muted">{job.role}, {job.period}</p>
+          <p class="mt-5 text-lg leading-relaxed max-w-2xl">{job.description}</p>
+          <dl class="mt-8 border-b border-line">
+            {job.highlights.map((item) => (
+              <div class="border-t border-line py-4 grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-1">
+                <dt class="font-medium">{item.area}</dt>
+                <dd class="text-muted leading-relaxed">{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
       ))}
     </div>
-
   </div>
 </section>

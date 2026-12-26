@@ -26,7 +26,7 @@ src/
 ├── components/            One component per section; its content is at the top of the file
 ├── layouts/               HTML document shell and <head>
 ├── pages/index.astro      The page itself
-└── styles/global.css      Tailwind, fonts and animations
+└── styles/global.css      Tailwind, fonts and colors
 ```
 
 `dist/` can be served by any web server. Unknown paths should fall back to `/index.html`.

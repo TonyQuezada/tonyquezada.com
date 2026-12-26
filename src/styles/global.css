@@ -1,56 +1,37 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+@import "@fontsource/ubuntu/400.css";
+@import "@fontsource/ubuntu/500.css";
+@import "@fontsource/ubuntu/700.css";
 
-:root {
-  --font-display: 'Playfair Display', serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'DM Mono', monospace;
+@theme {
+  --font-sans: 'Ubuntu', system-ui, sans-serif;
+
+  --color-paper: #f8f8f4;
+  --color-band: #e9ebe0;
+  --color-line: #d3d7c6;
+  --color-ink: #1c1f17;
+  --color-muted: #545a4a;
+  --color-moss: #56731a;
+  --color-moss-dark: #435a14;
+  --color-pine: #29331a;
+  --color-sage: #c5cfae;
 }
 
-* {
-  scroll-behavior: smooth;
+html {
+  scroll-padding-top: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-mono-custom {
-  font-family: var(--font-mono);
-}
-
-/* Fade in animation */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.7s ease forwards;
-}
-
-.animate-fade-up-1 { animation-delay: 0.1s; opacity: 0; }
-.animate-fade-up-2 { animation-delay: 0.25s; opacity: 0; }
-.animate-fade-up-3 { animation-delay: 0.4s; opacity: 0; }
-.animate-fade-up-4 { animation-delay: 0.55s; opacity: 0; }
-.animate-fade-up-5 { animation-delay: 0.7s; opacity: 0; }
-
-/* Horizontal rule style */
-.section-rule {
-  width: 40px;
-  height: 2px;
-  background: #f59e0b;
-  display: block;
-  margin-bottom: 12px;
+:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 3px;
 }
