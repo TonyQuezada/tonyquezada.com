@@ -1,0 +1,71 @@
+---
+interface Job {
+  period: string
+  company: string
+  role: string
+  description: string
+  highlights: { area: string; detail: string }[]
+}
+
+const jobs: Job[] = [
+  {
+    period: 'May 2026 — Present',
+    company: 'Drones México',
+    role: 'Developer',
+    description:
+      'I develop software for projects built around drones, such as autonomous inventory systems where drones handle the stock counts.',
+    highlights: [
+      { area: 'C / C++', detail: 'Development with DJI\'s developer kits.' },
+      { area: 'FastAPI & Mosquitto', detail: 'Building and integrating HTTP and MQTT APIs.' },
+      { area: 'Infrastructure', detail: 'Docker Compose to set up and replicate services, Linux-based servers, and network management.' },
+    ],
+  },
+]
+---
+
+<section id="experience" class="py-32 px-6 border-t border-neutral-800">
+  <div class="max-w-6xl mx-auto">
+
+    {/* Header */}
+    <div class="mb-16">
+      <span class="section-rule" />
+      <span class="font-mono-custom text-xs tracking-widest text-amber-400 uppercase">Experience</span>
+      <h2 class="font-display text-5xl font-black text-neutral-100 mt-4">
+        Where I work
+      </h2>
+    </div>
+
+    {/* Job list */}
+    <div class="divide-y divide-neutral-800">
+      {jobs.map((job) => (
+        <div class="py-10 grid grid-cols-1 md:grid-cols-[180px_1fr] gap-6 items-start">
+          {/* Period */}
+          <span class="font-mono-custom text-sm text-neutral-600 pt-1">
+            {job.period}
+          </span>
+
+          {/* Content */}
+          <div>
+            <h3 class="font-display text-2xl font-bold text-neutral-100 mb-1">
+              {job.company}
+            </h3>
+            <span class="font-mono-custom text-xs text-neutral-500 uppercase tracking-widest block mb-4">
+              {job.role}
+            </span>
+            <p class="text-neutral-400 font-light leading-relaxed text-sm max-w-2xl mb-6">
+              {job.description}
+            </p>
+            <ul class="space-y-2 max-w-2xl">
+              {job.highlights.map((item) => (
+                <li class="text-neutral-400 font-light leading-relaxed text-sm">
+                  <span class="text-neutral-200 font-medium">{item.area}:</span> {item.detail}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

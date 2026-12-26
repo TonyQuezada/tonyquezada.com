@@ -1,16 +1,16 @@
 ---
-const sections = ['About', 'Projects', 'Skills', 'Contact']
+const sections = ['About', 'Experience', 'Projects', 'Skills', 'Contact']
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 px-6 pt-5 pb-3 flex flex-col sm:flex-row justify-between items-center backdrop-blur-md bg-white/2">
   <span class="font-mono-custom text-xs tracking-widest text-neutral-500 uppercase">
     <a href="/">tonyquezada.com</a>
   </span>
-  <div class="flex gap-6">
+  <div class="flex flex-wrap justify-center gap-x-3 sm:gap-x-6">
     {sections.map((item) => (
       <a
         href={`#${item.toLowerCase()}`}
-        class="text-xs tracking-widest uppercase text-neutral-500 hover:text-amber-400 transition-colors duration-200 py-2"
+        class="text-[0.6875rem] sm:text-xs tracking-wide sm:tracking-widest uppercase text-neutral-500 hover:text-amber-400 transition-colors duration-200 py-2"
       >
         {item}
       </a>
