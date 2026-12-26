@@ -7,9 +7,12 @@ import Projects from '../components/Projects.astro'
 import Skills from '../components/Skills.astro'
 import Contact from '../components/Contact.astro'
 import Nav from '../components/Nav.astro'
+
+const description =
+  'Portfolio of Tony Quezada, developer at Drones México and Systems Engineering student at ESCOM, IPN in Mexico City. Web apps, IoT and drone projects.'
 ---
 
-<BaseLayout title="Tony Quezada's Portfolio">
+<BaseLayout title="Tony Quezada's Portfolio" description={description}>
   <div class="bg-neutral-950 text-neutral-100 min-h-screen">
     <Nav />
     <Hero />

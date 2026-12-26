@@ -20,6 +20,7 @@ A single page built with [Astro](https://astro.build), TypeScript and [Tailwind 
 public/                    Copied as-is to the site root
 ├── app-ads.txt            AdMob seller file for Metro Experto
 ├── metro-experto/         Privacy policy for Metro Experto
+├── og-image.png           Image for link previews (LinkedIn, WhatsApp, etc.)
 └── robots.txt
 src/
 ├── components/            One component per section; its content is at the top of the file
