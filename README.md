@@ -1,73 +1,31 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Tony Quezada, live at [tonyquezada.com](https://tonyquezada.com).
 
-Currently, two official plugins are available:
+A single page built with [Astro](https://astro.build), TypeScript and [Tailwind CSS](https://tailwindcss.com). Everything is rendered to HTML at build time; the only client-side JavaScript keeps the footer year current.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Commands
 
-## React Compiler
+| Command           | Action                                                                      |
+| ----------------- | --------------------------------------------------------------------------- |
+| `npm install`     | Install dependencies                                                        |
+| `npm run dev`     | Start the dev server at `http://localhost:4321` (also exposed on the LAN)   |
+| `npm run build`   | Type-check, then build the site to `dist/`                                  |
+| `npm run preview` | Serve the last build locally                                                |
+| `npm run lint`    | Run ESLint on `.astro`, `.ts` and `.js` files                               |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+public/                    Copied as-is to the site root
+├── app-ads.txt            AdMob seller file for Metro Experto
+├── metro-experto/         Privacy policy for Metro Experto
+└── robots.txt
+src/
+├── components/            One component per section; its content is at the top of the file
+├── layouts/               HTML document shell and <head>
+├── pages/index.astro      The page itself
+└── styles/global.css      Tailwind, fonts and animations
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+`dist/` can be served by any web server. Unknown paths should fall back to `/index.html`.
